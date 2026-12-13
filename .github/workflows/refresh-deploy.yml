@@ -1,1 +1,63 @@
+name: Refresh UaJobHub vacancies and deploy
 
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uajobhub-pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install collector dependencies
+        run: |
+          python -m pip install -r collector/requirements-scraper.txt
+          python -m playwright install --with-deps chromium
+      - name: Collect and export vacancies
+        working-directory: collector
+        run: |
+          rm -f jobs_cache.json
+          python -u site_server.py --once
+          python export_offline.py --out ../dist
+      - name: Check site before publishing
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          jobs = json.loads(Path('collector/jobs_cache.json').read_text())['jobs']
+          if not isinstance(jobs, list) or not jobs:
+              raise SystemExit('No vacancies collected')
+          html = Path('dist/index.html').read_text()
+          if 'window.__JOBS_SNAPSHOT__ =' not in html or 'ДЕМО-РЕЖИМ' in html.upper():
+              raise SystemExit('Unexpected site template')
+          for asset in ['tailwind.css', 'fonts/inter.css', 'icons/phosphor.css']:
+              if not (Path('dist/assets') / asset).stat().st_size:
+                  raise SystemExit(f'Empty asset: {asset}')
+          print(f'Vacancies: {len(jobs)}')
+          PY
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Missing CLOUDFLARE_API_TOKEN}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing CLOUDFLARE_ACCOUNT_ID}"
+          npx --yes wrangler@4 pages deploy dist --project-name=uajobhub-demo --branch=main
