@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UaJobHub - Агрегатор вакансій України (Курсовий проєкт)</title>
+    <link rel="stylesheet" href="assets/tailwind.css">
+    <link rel="stylesheet" href="assets/fonts/inter.css">
+    <link rel="stylesheet" href="assets/icons/phosphor.css">
+    <script>
+        window.__OFFLINE__ = true;
+        window.__JOBS_SNAPSHOT__ = {"updatedAt":"2026-12-13T05:11:07Z","jobs":[{"id":"demo001","title":"Frontend Developer (React)","company":"DemoTech","salary":"35 000–55 000 грн","location":"Київ, Віддалено","cities":["Київ","Віддалено"],"category":"IT","source":"DOU","url":"https://jobs.dou.ua/vacancies/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-13T03:11:07Z","postedAt":"Демо-приклад"},{"id":"demo002","title":"Python Backend Developer","company":"CodeCraft UA","salary":"40 000–65 000 грн","location":"Львів, Віддалено","cities":["Львів","Віддалено"],"category":"IT","source":"Djinni","url":"https://djinni.co/jobs/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-13T01:11:07Z","postedAt":"Демо-приклад"},{"id":"demo003","title":"QA Engineer (Manual)","company":"Quality Lab","salary":"25 000–38 000 грн","location":"Дніпро","cities":["Дніпро"],"category":"IT","source":"Work.ua","url":"https://www.work.ua/jobs/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T23:11:07Z","postedAt":"Демо-приклад"},{"id":"demo004","title":"Junior JavaScript Developer","company":"WebStart","salary":"20 000–30 000 грн","location":"Віддалено","cities":["Віддалено"],"category":"IT","source":"Robota.ua","url":"https://robota.ua/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T21:11:07Z","postedAt":"Демо-приклад"},{"id":"demo005","title":"UI/UX Designer","company":"Pixel Studio","salary":"30 000–45 000 грн","location":"Київ","cities":["Київ"],"category":"Дизайн","source":"DOU","url":"https://jobs.dou.ua/vacancies/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T19:11:07Z","postedAt":"Демо-приклад"},{"id":"demo006","title":"Data Analyst","company":"Analytics Hub","salary":"32 000–50 000 грн","location":"Одеса, Віддалено","cities":["Одеса","Віддалено"],"category":"IT","source":"Djinni","url":"https://djinni.co/jobs/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T17:11:07Z","postedAt":"Демо-приклад"},{"id":"demo007","title":"DevOps Engineer","company":"CloudBridge","salary":"55 000–85 000 грн","location":"Київ, Віддалено","cities":["Київ","Віддалено"],"category":"IT","source":"DOU","url":"https://jobs.dou.ua/vacancies/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T15:11:07Z","postedAt":"Демо-приклад"},{"id":"demo008","title":"IT Support Specialist","company":"HelpDesk UA","salary":"22 000–32 000 грн","location":"Миколаїв","cities":["Миколаїв"],"category":"IT","source":"Work.ua","url":"https://www.work.ua/jobs/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T13:11:07Z","postedAt":"Демо-приклад"},{"id":"demo009","title":"Digital Marketing Specialist","company":"Bright Media","salary":"25 000–40 000 грн","location":"Харків, Віддалено","cities":["Харків","Віддалено"],"category":"Маркетинг","source":"Robota.ua","url":"https://robota.ua/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T11:11:07Z","postedAt":"Демо-приклад"},{"id":"demo010","title":"Product Manager (Junior)","company":"ProductWay","salary":"35 000–50 000 грн","location":"Київ","cities":["Київ"],"category":"IT","source":"Djinni","url":"https://djinni.co/jobs/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T09:11:07Z","postedAt":"Демо-приклад"},{"id":"demo011","title":"Graphic Designer","company":"Creative Point","salary":"24 000–36 000 грн","location":"Вінниця, Віддалено","cities":["Вінниця","Віддалено"],"category":"Дизайн","source":"Work.ua","url":"https://www.work.ua/jobs/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T07:11:07Z","postedAt":"Демо-приклад"},{"id":"demo012","title":"Customer Support Representative","company":"ServiceFlow","salary":"20 000–29 000 грн","location":"Віддалено","cities":["Віддалено"],"category":"Інше","source":"Robota.ua","url":"https://robota.ua/","checkedAt":"2026-12-13T05:11:07Z","publishedAt":"2026-12-12T05:11:07Z","postedAt":"Демо-приклад"}]};
+    </script>
+    
+
+    <style>
+        .nav-link.active {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #4f46e5;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" onclick="navigate('jobs')" class="flex items-center gap-2 group text-decoration-none">
+                <div class="bg-gradient-to-br from-primary to-blue-500 text-white p-2 rounded-xl group-hover:scale-105 transition-transform shadow-md">
+                    <i class="ph ph-briefcase text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-900 tracking-tight">Ua<span class="text-primary">Job</span>Hub</span>
+            </a>
+            
+            <nav class="hidden md:flex gap-8 relative">
+                <button onclick="navigate('jobs')" class="nav-link text-slate-500 hover:text-slate-900 font-medium transition-colors relative" data-target="jobs">Вакансії</button>
+                <button onclick="navigate('companies')" class="nav-link text-slate-500 hover:text-slate-900 font-medium transition-colors relative" data-target="companies">Компанії</button>
+                <button onclick="navigate('salaries')" class="nav-link text-slate-500 hover:text-slate-900 font-medium transition-colors relative" data-target="salaries">Зарплати</button>
+                <button onclick="navigate('blog')" class="nav-link text-slate-500 hover:text-slate-900 font-medium transition-colors relative" data-target="blog">Блог</button>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openModal('loginModal')" class="text-slate-600 hover:text-primary font-semibold hidden sm:flex items-center gap-1 transition-colors">
+                    <i class="ph ph-sign-in"></i> Увійти
+                </button>
+                <button onclick="openModal('resumeModal')" class="bg-primary hover:bg-primaryHover text-white px-5 py-2.5 rounded-xl font-semibold transition-all shadow-md hover:shadow-lg text-sm flex items-center gap-2">
+                    <i class="ph ph-file-text"></i> Створити резюме
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div role="note" aria-label="Демонстраційний режим" style="background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;padding:11px 16px;text-align:center;font-size:14px;font-weight:600;">
+        ДЕМО-РЕЖИМ: вакансії та компанії наведені як приклади для презентації. Це не актуальні оголошення; кнопки ведуть на загальні сторінки джерел.
+    </div>
+    <main class="flex-grow w-full flex flex-col">
+        
+        <section id="jobs-section" class="spa-section w-full">
+            <div class="bg-white border-b border-slate-200 py-10 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#4f46e5 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+                <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">Всі ІТ вакансії України</h1>
+                    <p class="text-slate-500 mb-8 max-w-2xl mx-auto text-lg">Work.ua, Robota.ua, DOU, Djinni — зібрано в одному місці.</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 max-w-3xl mx-auto relative shadow-xl rounded-2xl bg-white p-2 border border-slate-100">
+                        <div class="relative flex-grow flex items-center">
+                            <i class="ph ph-magnifying-glass absolute left-4 text-slate-400 text-xl"></i>
+                            <input type="text" id="searchInput" onkeydown="if(event.key==='Enter')applyFilters()" placeholder="Посада, технологія..." class="w-full h-12 pl-12 pr-4 bg-transparent focus:outline-none text-slate-800 font-medium">
+                        </div>
+                        <button onclick="applyFilters()" class="h-12 bg-primary hover:bg-primaryHover text-white px-8 rounded-xl font-semibold transition-colors">Знайти</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <aside class="lg:col-span-1">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm sticky top-24">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="font-bold text-lg flex items-center gap-2"><i class="ph ph-faders text-primary"></i> Фільтри</h2>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Місто</label>
+                                <select id="filterCity" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 py-2.5 px-3 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none">
+                                    <option value="all">Всі міста</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Категорія</label>
+                                <select id="filterCategory" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 py-2.5 px-3 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none">
+                                    <option value="all">Всі категорії</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Джерело</label>
+                                <div class="space-y-3" id="sourceFilters">
+                                    <label class="flex items-center gap-3 cursor-pointer"><input type="radio" name="source" value="all" checked onchange="applyFilters()" class="w-4 h-4 text-primary focus:ring-primary"><span>Всі</span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="lg:col-span-3">
+                    <h2 class="text-xl font-bold text-slate-800 mb-1">Знайдено: <span id="jobsCount" class="text-primary">0</span></h2>
+                    <p id="dataStatus" class="text-sm text-slate-400 mb-4"></p>
+                    <!-- Контейнер для вакансій -->
+                    <div id="jobsList" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="companies-section" class="spa-section hidden w-full bg-slate-50 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Топ компанії України</h2>
+                    <p class="text-slate-500 max-w-2xl mx-auto">Кращі продуктові та аутсорс ІТ-компанії з активним наймом.</p>
+                </div>
+                <!-- Контейнер для компаній. -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="companiesList"></div>
+            </div>
+        </section>
+
+        <section id="salaries-section" class="spa-section hidden w-full bg-white py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Аналітика зарплат в IT</h2>
+                    <p class="text-slate-500 max-w-2xl mx-auto">Статистика базується на актуальних даних ринку (за матеріалами Djinni).</p>
+                </div>
+                <!-- Контейнер для зарплат -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="salariesList"></div>
+            </div>
+        </section>
+
+        <section id="blog-section" class="spa-section hidden w-full bg-slate-50 py-12">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <article class="bg-white p-8 md:p-12 rounded-3xl border border-slate-200 shadow-sm fade-in">
+                    <div class="flex items-center gap-2 text-primary font-semibold mb-4 text-sm">
+                        <i class="ph ph-calendar-blank text-lg"></i> 12 Жовтня 2026
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">Як створювався UaJobHub - агрегатор вакансій</h1>
+                    
+                    <div class="prose prose-slate prose-lg max-w-none text-slate-600 space-y-5">
+                        <p>Ідея створення UaJobHub виникла через необхідність щодня перевіряти безліч різних платформ: Work.ua, Rabota.ua, Djinni та DOU. Кожен ресурс має свої переваги, але шукати роботу всюди одночасно - це витрата дорогоцінного часу.</p>
+                        
+                        <h3 class="text-xl font-bold text-slate-900 mt-8 mb-3">Технічний стек проєкту</h3>
+                        <p>Для розробки ми обрали сучасний стек технологій. Фронтенд побудований з використанням <strong>HTML, JavaScript та Tailwind CSS</strong>. Це дозволило створити швидкий, адаптивний та гарний інтерфейс у форматі Single Page Application (SPA).</p>
+                        
+                        <h3 class="text-xl font-bold text-slate-900 mt-8 mb-3">Особливості агрегатора</h3>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Єдине вікно для пошуку робіт (парсинг/агрегація).</li>
+                            <li>Зручні фільтри по категоріям та містам.</li>
+                            <li>Розділ зі статистикою зарплат.</li>
+                            <li>Можливість створити резюме.</li>
+                        </ul>
+
+                        <!-- підпис для курсового -->
+                        <div class="bg-primary/5 border border-primary/20 p-6 rounded-2xl mt-10">
+                            <p class="font-semibold text-primary m-0 flex items-center gap-2">
+                                <i class="ph ph-graduation-cap text-2xl"></i>
+                                Виконав: Берсан Роман, 412-КІ група, для курсового проекту
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <i class="ph ph-briefcase text-xl text-primary"></i>
+                <span class="text-lg font-bold text-white tracking-tight">UaJobHub</span>
+            </div>
+            <p class="text-sm">© 2026 UaJobHub. Всі права захищені. Курсовий проєкт.</p>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center opacity-0 transition-opacity">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform" id="loginModalInner">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-900">Вхід</h3>
+                <button onclick="closeModal('loginModal')" class="text-slate-400 hover:text-slate-700 text-2xl"><i class="ph ph-x"></i></button>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                    <input type="email" required class="w-full bg-slate-50 border border-slate-200 py-2.5 px-4 rounded-xl focus:ring-2 focus:ring-primary outline-none" placeholder="mail@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Пароль</label>
+                    <input type="password" required class="w-full bg-slate-50 border border-slate-200 py-2.5 px-4 rounded-xl focus:ring-2 focus:ring-primary outline-none" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-primaryHover text-white py-3 rounded-xl font-bold transition-colors mt-2">Увійти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="resumeModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center opacity-0 transition-opacity">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform overflow-y-auto max-h-[90vh]" id="resumeModalInner">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-900">Створити резюме</h3>
+                <button onclick="closeModal('resumeModal')" class="text-slate-400 hover:text-slate-700 text-2xl"><i class="ph ph-x"></i></button>
+            </div>
+            <form onsubmit="handleResumeSubmit(event)" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Місто</label>
+                    <select required class="w-full bg-slate-50 border border-slate-200 py-2.5 px-4 rounded-xl focus:ring-2 focus:ring-primary outline-none">
+                        <option value="">Оберіть місто...</option>
+                        <option value="Київ">Київ</option>
+                        <option value="Львів">Львів</option>
+                        <option value="Віддалено">Віддалено</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Категорія</label>
+                    <select required class="w-full bg-slate-50 border border-slate-200 py-2.5 px-4 rounded-xl focus:ring-2 focus:ring-primary outline-none">
+                        <option value="">Оберіть категорію...</option>
+                        <option value="IT">IT, програмування</option>
+                        <option value="Маркетинг">Маркетинг, PR</option>
+                        <option value="Продажі">Продажі</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Очікувана зарплата ($)</label>
+                    <input type="number" required min="100" class="w-full bg-slate-50 border border-slate-200 py-2.5 px-4 rounded-xl focus:ring-2 focus:ring-primary outline-none" placeholder="Наприклад: 2000">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Завантажити файл (PDF)</label>
+                    <div class="relative border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-primary transition-colors bg-slate-50 cursor-pointer">
+                        <!-- Поле для PDF -->
+                        <input type="file" required accept=".pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <i class="ph ph-upload-simple text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-sm text-slate-600 font-medium">Натисніть або перетягніть PDF</p>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-primary to-blue-500 hover:opacity-90 text-white py-3.5 rounded-xl font-bold transition-all shadow-md mt-4">Опублікувати резюме</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastMessage" class="fixed bottom-5 right-5 bg-emerald-500 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-[60]">
+        <i class="ph ph-check-circle text-2xl"></i>
+        <span id="toastText" class="font-medium"></span>
+    </div>
+
+    <script>
+        // --- ДАНІ ---
+        
+
+
+        // Профілі компаній на DOU
+        const mockCompanies = [
+            { name: "EPAM Systems", logo: "E", desc: "Світовий лідер з розробки програмного забезпечення та цифрових платформ.", jobs: 345, color: "bg-cyan-100 text-cyan-600", url: "https://jobs.dou.ua/companies/epam-systems/" },
+            { name: "SoftServe", logo: "S", desc: "Найбільша глобальна IT-компанія з українським корінням, консалтинг та розробка ПЗ.", jobs: 284, color: "bg-blue-100 text-blue-600", url: "https://jobs.dou.ua/companies/softserve/" },
+            { name: "GlobalLogic", logo: "GL", desc: "Лідер у сфері послуг із розробки цифрових продуктів. Великі R&D центри в Україні.", jobs: 195, color: "bg-orange-100 text-orange-600", url: "https://jobs.dou.ua/companies/globallogic/" },
+            { name: "Genesis", logo: "G", desc: "Українська ко-фаундингова IT-компанія, один із найбільших паблішерів додатків.", jobs: 87, color: "bg-red-100 text-red-600", url: "https://jobs.dou.ua/companies/genesis-technology-partners/" },
+            { name: "Grammarly", logo: "Gr", desc: "Продуктова компанія, що створює ШІ-асистента для ефективної комунікації.", jobs: 42, color: "bg-green-100 text-green-600", url: "https://jobs.dou.ua/companies/grammarly/" },
+            { name: "MacPaw", logo: "M", desc: "Українська продуктова компанія, що створює програми для macOS та iOS.", jobs: 18, color: "bg-rose-100 text-rose-600", url: "https://jobs.dou.ua/companies/macpaw/" }
+        ];
+
+        const mockSalaries = [
+            { tech: "JavaScript / TypeScript", jun: "$800", mid: "$2500", sen: "$4500", lead: "$5500+", icon: "ph-file-code" },
+            { tech: "Python", jun: "$900", mid: "$2700", sen: "$4700", lead: "$5800+", icon: "ph-snake" },
+            { tech: "Java", jun: "$850", mid: "$2600", sen: "$4600", lead: "$5600+", icon: "ph-coffee" },
+            { tech: "QA Automation", jun: "$700", mid: "$2200", sen: "$4000", lead: "$4800+", icon: "ph-bug" },
+            { tech: "DevOps / SRE", jun: "$1000", mid: "$3000", sen: "$5000", lead: "$6500+", icon: "ph-cloud" }
+        ];
+
+        
+        // --- РЕАЛЬНІ ВАКАНСІЇ (динамічно з /api/jobs; mockJobs — лише демо-запасний варіант) ---
+        const API_URL = (location.protocol === 'file:') ? 'http://localhost:8000/api/jobs' : '/api/jobs';
+        const PAGE_SIZE = 20;
+        const POLL_MS = 30 * 1000;
+        let allJobs = [];
+        let visibleCount = PAGE_SIZE;
+        let currentFiltered = [];
+
+        const SOURCE_BADGES = {
+            'Work.ua': 'bg-red-50 text-red-600 border-red-100',
+            'Djinni': 'bg-emerald-50 text-emerald-600 border-emerald-100',
+            'DOU': 'bg-sky-50 text-sky-600 border-sky-100',
+            'Robota.ua': 'bg-slate-100 text-slate-700 border-slate-200'
+        };
+
+        // Дані з парсерів — недовірені: екрануємо все, що йде в innerHTML
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+
+        function safeUrl(url) {
+            try {
+                const u = new URL(url, location.href);
+                return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '#';
+            } catch (e) { return '#'; }
+        }
+
+        function pluralDays(n) {
+            const m10 = n % 10, m100 = n % 100;
+            if (m10 === 1 && m100 !== 11) return 'день';
+            if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'дні';
+            return 'днів';
+        }
+
+        function formatPosted(job) {
+            if (job.postedAt) return job.postedAt;            // демо-дані
+            if (!job.publishedAt) return 'Дата невідома';
+            const iso = /[zZ]|[+-]\d\d:\d\d$/.test(job.publishedAt) ? job.publishedAt : job.publishedAt + 'Z';
+            const d = new Date(iso);
+            if (isNaN(d)) return 'Дата невідома';
+            const startOf = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+            const days = Math.round((startOf(new Date()) - startOf(d)) / 86400000);
+            if (days <= 0) return 'Сьогодні';
+            if (days === 1) return 'Вчора';
+            if (days <= 30) return `${days} ${pluralDays(days)} тому`;
+            return d.toLocaleDateString('uk-UA');
+        }
+
+        function setStatus(text) {
+            const el = document.getElementById('dataStatus');
+            if (el) el.textContent = text;
+        }
+
+        // Рендер вакансій
+        function renderJobs(jobs) {
+            currentFiltered = jobs;
+            const container = document.getElementById('jobsList');
+            document.getElementById('jobsCount').textContent = jobs.length;
+
+            if (jobs.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 bg-white rounded-2xl border border-slate-200"><i class="ph ph-magnifying-glass-minus text-4xl text-slate-300 mb-2"></i><p class="text-slate-500">Вакансій не знайдено</p></div>`;
+                return;
+            }
+
+            const visible = jobs.slice(0, visibleCount);
+            const cards = visible.map(job => {
+                const badgeClass = SOURCE_BADGES[job.source] || 'bg-gray-50 text-gray-600 border-gray-100';
+                const salary = job.salary
+                    ? `<span class="text-green-600">${escapeHtml(job.salary)}</span>`
+                    : `<span class="text-slate-400 font-normal">Зарплата не вказана</span>`;
+
+                return `
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 hover:shadow-lg transition-shadow flex flex-col sm:flex-row justify-between gap-4 fade-in">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-3 mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">${escapeHtml(job.title)}</h3>
+                            <span class="px-2 py-0.5 rounded text-xs font-semibold border ${badgeClass}">${escapeHtml(job.source)}</span>
+                        </div>
+                        <p class="text-slate-600 font-medium mb-3">${escapeHtml(job.company)} <span class="text-slate-400 font-normal mx-2">•</span> ${salary}</p>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
+                            <span class="flex items-center gap-1"><i class="ph ph-map-pin"></i> ${escapeHtml(job.location)}</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-folder"></i> ${escapeHtml(job.category)}</span>
+                            <span class="flex items-center gap-1"><i class="ph ph-clock"></i> ${escapeHtml(formatPosted(job))}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center sm:pl-4 sm:border-l border-slate-100">
+                        <a href="${escapeHtml(safeUrl(job.url))}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-primary/10 hover:bg-primary text-primary hover:text-white px-5 py-2.5 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2">
+                            Відгукнутися <i class="ph ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </article>`;
+            }).join('');
+
+            const remaining = jobs.length - visible.length;
+            const more = remaining > 0
+                ? `<button onclick="showMoreJobs()" class="w-full py-3 rounded-xl border border-slate-200 bg-white text-primary font-semibold hover:bg-primary hover:text-white transition-colors">Показати ще (${remaining})</button>`
+                : '';
+            container.innerHTML = cards + more;
+        }
+
+        function showMoreJobs() {
+            visibleCount += PAGE_SIZE;
+            renderJobs(currentFiltered);
+        }
+
+        // Заповнення списків фільтрів реальними значеннями з вакансій
+        function jobCities(job) {
+            return (job.cities && job.cities.length) ? job.cities : [job.location];
+        }
+
+        function fillSelect(id, values, allLabel) {
+            const select = document.getElementById(id);
+            const previous = select.value;
+            select.innerHTML = '';
+            const first = document.createElement('option');
+            first.value = 'all'; first.textContent = allLabel;
+            select.appendChild(first);
+            values.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v; opt.textContent = v;
+                select.appendChild(opt);
+            });
+            select.value = values.includes(previous) ? previous : 'all';
+        }
+
+        function countSorted(items) {
+            const counts = new Map();
+            items.forEach(v => counts.set(v, (counts.get(v) || 0) + 1));
+            return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]);
+        }
+
+        function rebuildFilters() {
+            fillSelect('filterCity', countSorted(allJobs.flatMap(jobCities)), 'Всі міста');
+            fillSelect('filterCategory', countSorted(allJobs.map(j => j.category)), 'Всі категорії');
+
+            const box = document.getElementById('sourceFilters');
+            const checked = document.querySelector('input[name="source"]:checked');
+            const previous = checked ? checked.value : 'all';
+            const sources = countSorted(allJobs.map(j => j.source));
+            const current = sources.includes(previous) ? previous : 'all';
+            const row = (value, label) => `<label class="flex items-center gap-3 cursor-pointer"><input type="radio" name="source" value="${escapeHtml(value)}" ${value === current ? 'checked' : ''} onchange="applyFilters()" class="w-4 h-4 text-primary focus:ring-primary"><span>${escapeHtml(label)}</span></label>`;
+            box.innerHTML = row('all', 'Всі') + sources.map(s => row(s, s)).join('');
+        }
+
+        // Офлайн-режим: export_offline.py вбудовує знімок вакансій у сторінку
+        // (window.__JOBS_SNAPSHOT__), тож вона працює без сервера й без інтернету.
+        let snapshotShown = false;
+        function applySnapshot() {
+            const snap = window.__JOBS_SNAPSHOT__;
+            if (!snap || !Array.isArray(snap.jobs) || !snap.jobs.length) return false;
+            allJobs = snap.jobs;
+            rebuildFilters();
+            applyFilters(false);
+            const when = snap.updatedAt ? new Date(snap.updatedAt).toLocaleString('uk-UA') : '';
+            setStatus(`Демонстраційний набір · сформовано ${when}`);
+            snapshotShown = true;
+            return true;
+        }
+
+        let loading = false;
+        async function loadJobs() {
+            if (loading) return;
+            loading = true;
+            try {
+                const res = await fetch(API_URL, {cache: 'no-store', signal: AbortSignal.timeout(12000)});
+                if (!res.ok) throw Error();
+                const data = await res.json();
+                if (!Array.isArray(data.jobs)) throw Error();
+                allJobs = data.jobs;
+                const unavailable = Object.entries(data.sources || {})
+                    .filter(([, v]) => !v.count).map(([name]) => name);
+                const when = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString('uk-UA') : '';
+                const message = allJobs.length ? 'Перевірені вакансії · ' + when :
+                    data.status === 'loading' ? 'Перевіряємо джерела…' : 'Свіжих підтверджених вакансій немає.';
+                setStatus(message + (unavailable.length ? ' Без результатів: ' + unavailable.join(', ') : ''));
+            } catch {
+                allJobs = [];
+                setStatus('Сервер вакансій недоступний. Повторна перевірка через 30 секунд.');
+            } finally {
+                rebuildFilters();
+                applyFilters(false);
+                renderCompanies();
+                loading = false;
+            }
+        }
+
+        // Рендер компаній
+        function renderCompanies() {
+            const container = document.getElementById('companiesList');
+            if(!container) return;
+            
+            container.innerHTML = mockCompanies.map(c => `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow fade-in flex flex-col h-full">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl font-bold ${c.color}">${c.logo}</div>
+                        <h3 class="text-xl font-bold text-slate-900">${c.name}</h3>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6 flex-grow">${c.desc}</p>
+                    <div class="mt-auto border-t border-slate-100 pt-4 flex justify-between items-center">
+                        <span class="text-sm font-medium text-slate-600 flex flex-col">Вакансій: <span class="text-slate-900 font-bold">${allJobs.filter(j => (j.company || '').toLowerCase() === c.name.toLowerCase()).length}</span></span>
+                        <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="bg-primary/10 text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center gap-1">
+                            Профіль DOU <i class="ph ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Рендер зарплат
+        function renderSalaries() {
+            const container = document.getElementById('salariesList');
+            if(!container) return;
+            
+            container.innerHTML = mockSalaries.map(s => `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm fade-in">
+                    <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <i class="ph ${s.icon} text-primary text-2xl"></i> ${s.tech}
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-500 font-medium w-16">Junior</span>
+                            <div class="flex-grow mx-4 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-400 rounded-full transition-all duration-1000" style="width: 20%"></div>
+                            </div>
+                            <span class="font-bold text-slate-800 w-14 text-right">${s.jun}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-500 font-medium w-16">Middle</span>
+                            <div class="flex-grow mx-4 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-400 rounded-full transition-all duration-1000" style="width: 50%"></div>
+                            </div>
+                            <span class="font-bold text-primary w-14 text-right">${s.mid}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-500 font-medium w-16">Senior</span>
+                            <div class="flex-grow mx-4 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-indigo-500 rounded-full transition-all duration-1000" style="width: 80%"></div>
+                            </div>
+                            <span class="font-bold text-slate-800 w-14 text-right">${s.sen}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-500 font-medium w-16">Lead</span>
+                            <div class="flex-grow mx-4 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-purple-500 rounded-full transition-all duration-1000" style="width: 100%"></div>
+                            </div>
+                            <span class="font-bold text-slate-800 w-14 text-right">${s.lead}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+
+        // Навігація між секціями SPA
+        function navigate(sectionId) {
+            document.querySelectorAll('.spa-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`${sectionId}-section`).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.dataset.target === sectionId) link.classList.add('active');
+            });
+        }
+
+        // Фільтрація вакансій
+        function applyFilters(resetPage = true) {
+            if (resetPage) visibleCount = PAGE_SIZE;
+            const words = document.getElementById('searchInput').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+            const city = document.getElementById('filterCity').value;
+            const cat = document.getElementById('filterCategory').value;
+            const source = document.querySelector('input[name="source"]:checked').value;
+
+            const filtered = allJobs.filter(j => {
+                const haystack = `${j.title} ${j.company} ${j.location}`.toLowerCase();
+                const matchQ = words.every(w => haystack.includes(w));
+                const matchCity = city === 'all' || jobCities(j).includes(city);
+                const matchCat = cat === 'all' || j.category === cat;
+                const matchSrc = source === 'all' || j.source === source;
+                return matchQ && matchCity && matchCat && matchSrc;
+            });
+            renderJobs(filtered);
+        }
+
+        
+        // Функції модальних вікон
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            const inner = document.getElementById(id + 'Inner');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                inner.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            const inner = document.getElementById(id + 'Inner');
+            modal.classList.add('opacity-0');
+            inner.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Кастомний Toast замість alert()
+        function showMessageBox(message) {
+            const toast = document.getElementById('toastMessage');
+            document.getElementById('toastText').textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        // Обробка форм
+        function handleLogin(e) {
+            e.preventDefault();
+            closeModal('loginModal');
+            showMessageBox('Успішний вхід в систему!');
+        }
+
+        function handleResumeSubmit(e) {
+            e.preventDefault();
+            closeModal('resumeModal');
+            e.target.reset();
+            showMessageBox('Резюме (PDF) успішно завантажено та опубліковано!');
+        }
+
+        // Ініціалізація при завантаженні сторінки
+        window.addEventListener('DOMContentLoaded', () => {
+            // Рендер
+            rebuildFilters();
+            applyFilters();
+            if (window.__OFFLINE__) applySnapshot();                              // знімок вакансій (офлайн-збірка), якщо є
+            if (!window.__OFFLINE__) {                    // в офлайн-збірці мережу не чіпаємо взагалі
+                loadJobs();                               // підтягуємо реальні вакансії
+                setInterval(() => loadJobs(), POLL_MS);   // і оновлюємо без перезавантаження сторінки
+            }
+            renderCompanies();
+            renderSalaries();
+            
+            // Запуск стартової вкладки
+            navigate('jobs'); 
+        });
+
+    </script>
+</body>
+</html>
