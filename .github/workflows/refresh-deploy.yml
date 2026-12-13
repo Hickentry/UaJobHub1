@@ -60,4 +60,7 @@ jobs:
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Missing CLOUDFLARE_API_TOKEN}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Missing CLOUDFLARE_ACCOUNT_ID}"
+                    if ! npx --yes wrangler@4 pages project list | grep -qw "uajobhub-demo"; then
+            npx --yes wrangler@4 pages project create uajobhub-demo --production-branch=main
+          fi
           npx --yes wrangler@4 pages deploy dist --project-name=uajobhub-demo --branch=main
